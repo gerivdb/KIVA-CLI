@@ -1,3 +1,11 @@
+---
+intent_hash: 0xc0bf4cc2a89ba00a
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # KIVA-CLI Architecture
 
 ## Overview

@@ -1,3 +1,11 @@
+---
+intent_hash: 0xcb0c2e06c964de1f
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # Notion Sync Documentation
 
 ## Overview

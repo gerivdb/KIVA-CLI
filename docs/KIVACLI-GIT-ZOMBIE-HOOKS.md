@@ -1,3 +1,11 @@
+---
+intent_hash: 0x1385b1f68eb7689b
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # KIVA-CLI -- Git Zombie Hooks
 
 **IntentHash** : `0xPRD_MOC_PROCESS_ZOMBIE_HYGIENE_DEVTOOLS_20260809`
