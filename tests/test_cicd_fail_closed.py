@@ -279,8 +279,13 @@ class TestMergeGateIsFailClosed:
         """Controle de non-regression : un CI vert doit toujours passer."""
         from kiva_cli.commands.merge_commands import merge_pr
 
-        with patch("kiva_cli.commands.merge_commands._run") as mock_run:
+        with patch(
+            "kiva_cli.commands.merge_commands._run"
+        ) as mock_run, patch(
+            "kiva_cli.commands.merge_commands._api_merge_pr"
+        ) as mock_merge:
             mock_run.return_value = 0
+            mock_merge.return_value = 0
 
             with patch("kiva_cli.commands.merge_commands._wal_append"), patch(
                 "kiva_cli.commands.merge_commands._dag3_validate"
@@ -302,6 +307,11 @@ class TestMergeGateIsFailClosed:
                 )
 
         invoked = self._invoked(mock_run)
-        assert any("pr merge" in c for c in invoked), (
+        assert mock_merge.called, (
             "la porte de merge n'a pas tente la fusion alors que le CI local reussissait"
+        )
+        # Ni gh, ni un appel reseau sauvage : l'appel passe par l'API directe.
+        assert not any("gh pr" in c for c in invoked), (
+            "la porte de merge utilise gh pr (interdit BDCP): "
+            f"{invoked}"
         )
