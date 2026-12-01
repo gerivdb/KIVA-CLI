@@ -1,3 +1,11 @@
+---
+intent_hash: 0x2341ad31d8ec8a47
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # PRD-KIVA-009 — Pipeline Conditions (`when:`) & Parallelism (`parallel:`)
 
 **Status:** APPROVED — ready for Sprint 1

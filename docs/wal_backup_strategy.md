@@ -1,3 +1,11 @@
+---
+intent_hash: 0x1688362b98d9361f
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # WAL Database Backup Strategy
 
 ## Overview

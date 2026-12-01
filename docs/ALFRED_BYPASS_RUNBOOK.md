@@ -1,3 +1,11 @@
+---
+intent_hash: 0x4c2f1271eeb08159
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # Runbook - Contournement ALFRED pour push urgent
 
 ## Contexte

@@ -1,3 +1,11 @@
+---
+intent_hash: 0x77f110208ce6dc06
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # FrameworkManager Documentation
 
 ## Overview

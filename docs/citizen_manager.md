@@ -1,3 +1,11 @@
+---
+intent_hash: 0x2ba7b8b169080009
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # CitizenManager - Entity Lifecycle & Validation
 
 ## Overview
