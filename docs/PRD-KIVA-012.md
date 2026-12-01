@@ -1,3 +1,11 @@
+---
+intent_hash: 0x4394efb42c37684a
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # PRD KIVA-012 — Pipelines as First-Class Nexus Citizens
 
 **Status** : DONE  

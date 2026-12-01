@@ -1,3 +1,11 @@
+---
+intent_hash: 0xc11b690792ed17d4
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # Cross-Repo Sync Guide
 
 **Version**: 1.0.0  

@@ -22,8 +22,8 @@ pre_commit:
     critical: true
 
   - name: "Enforcement Files Check"
-    command: "python -c \"import os; f=len([f for f in os.listdir('D:/DO/WEB/TOOLS/L4-TOOLS/KG-L/kilocode/guards/design_enforcement') if f.endswith('.py')]); assert f==150, f'{f}/150'; print(f'{f}/150 enforcement files OK')\""
-    description: "Vérifie que 150 fichiers enforcement .py existent"
+    command: "python -c \"import os; f=len([f for f in os.listdir('D:/DO/WEB/TOOLS/L4-TOOLS/KG-L/kilocode/guards/design_enforcement') if f.endswith('.py')]); assert f==151, f'{f}/151'; print(f'{f}/151 enforcement files OK')\""
+    description: "Vérifie que 151 fichiers enforcement .py existent"
     timeout: 10
     critical: true
 
@@ -163,4 +163,4 @@ zero_github_actions:
   check_paths:
     - ".github/workflows"
     - ".github/actions"
-    error_message: "GITHUB ACTIONS INTERDIT - Utilisez KIVA-CLI Local CI uniquement (.kiva/ci.yaml)"
+  error_message: "GITHUB ACTIONS INTERDIT - Utilisez KIVA-CLI Local CI uniquement (.kiva/ci.yaml)"

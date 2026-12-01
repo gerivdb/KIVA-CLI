@@ -1,3 +1,11 @@
+---
+intent_hash: 0x1b028ad324c017ae
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # Global WAL Manager - Complete Reference
 
 ## Overview

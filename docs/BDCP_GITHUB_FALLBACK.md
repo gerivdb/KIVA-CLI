@@ -1,3 +1,11 @@
+---
+intent_hash: 0xc51b84c9462582df
+created: 2026-11-18T01:18:14Z
+profil: TOOL
+role: orchestrateur
+source_repo: gerivdb/KIVA-CLI
+status: active
+---
 # BDCP GitHub API Fallback — Workflows KIVA-CLI
 
 **Source of truth** : `kiva_cli/core/github_token.py`, `kiva_cli/commands/github_commands.py`
