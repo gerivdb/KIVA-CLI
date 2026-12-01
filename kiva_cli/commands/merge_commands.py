@@ -107,6 +107,76 @@ def _verify_pr_merged(repo: str, pr_number: int) -> tuple[bool, str]:
         return False, f"verification impossible ({e})"
 
 
+def _github_token() -> str:
+    """Extrait le token GitHub du keyring (gh CLI) pour les appels API directs."""
+    for cmd in ([r"C:\gh\bin\gh.exe", "auth", "token"], ["gh", "auth", "token"]):
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            token = (out.stdout or "").strip()
+        except Exception:
+            token = ""
+        if token:
+            return token
+    return ""
+
+
+def _api_pr_head_branch(repo: str, pr_number: int) -> str:
+    """Recupere le nom de la branche source d'une PR via l'API GitHub directe."""
+    import json as _json
+    import urllib.error as _uerr
+    import urllib.request as _ureq
+
+    token = _github_token()
+    if not token:
+        raise RuntimeError("token GitHub indisponible (keyring)")
+    url = f"https://api.github.com/repos/gerivdb/{repo}/pulls/{pr_number}"
+    req = _ureq.Request(url, headers={
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github+json",
+    })
+    with _ureq.urlopen(req, timeout=60) as resp:
+        data = _json.loads(resp.read().decode() or "{}")
+    return str(data.get("head", {}).get("ref", f"pr-{pr_number}"))
+
+
+def _api_merge_pr(repo: str, pr_number: int, method: str, dry_run: bool = False) -> int:
+    """Fusionne une PR via l'API GitHub directe (conforme BDCP, pas de `gh pr`)."""
+    import json as _json
+    import urllib.error as _uerr
+    import urllib.request as _ureq
+
+    token = _github_token()
+    if not token:
+        click.echo(click.style("  [HALT] token GitHub indisponible (keyring)", fg="red"))
+        return 1
+    if dry_run:
+        click.echo(click.style("    [DRY-RUN] simulated", fg="yellow"))
+        return 0
+
+    url = f"https://api.github.com/repos/gerivdb/{repo}/pulls/{pr_number}/merge"
+    payload = _json.dumps({"merge_method": method}).encode("utf-8")
+    req = _ureq.Request(
+        url,
+        data=payload,
+        headers={
+            "Authorization": f"token {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+        },
+        method="PUT",
+    )
+    try:
+        with _ureq.urlopen(req, timeout=120) as resp:
+            _json.loads(resp.read().decode() or "{}")
+        return 0
+    except _uerr.HTTPError as e:
+        click.echo(click.style(f"  [HALT] API merge failed (HTTP {e.code})", fg="red"))
+        return int(e.code or 1)
+    except Exception as e:
+        click.echo(click.style(f"  [HALT] API merge failed ({e})", fg="red"))
+        return 1
+
+
 def _resolve_repo_path(repo: str) -> str | None:
     """Resout le chemin local d'un depot, de facon robuste.
 
@@ -275,13 +345,8 @@ def merge_pr(repo: str, pr_number: int, source_branch: str | None,
     # Get source branch from PR if not specified
     if source_branch is None:
         try:
-            result = subprocess.run(
-                ["gh", "pr", "view", str(pr_number), "--json", "headBranch", 
-                 "--jq", ".headBranch", "--repo", f"gerivdb/{repo}"],
-                capture_output=True, text=True, check=True
-            )
-            source_branch = result.stdout.strip()
-        except subprocess.CalledProcessError:
+            source_branch = _api_pr_head_branch(repo, pr_number)
+        except Exception:
             source_branch = f"pr-{pr_number}"
     
     click.echo(click.style(f"  [INFO] Source branch: {source_branch}", fg="bright_black"))
@@ -353,12 +418,7 @@ def merge_pr(repo: str, pr_number: int, source_branch: str | None,
     click.echo(click.style(
         f"  [STEP 3] gh pr merge #{pr_number} --{method} --delete-branch",
         fg="cyan"))
-    rc = _run([
-        "gh", "pr", "merge", str(pr_number),
-        f"--{method}",
-        "--delete-branch",
-        "--repo", f"gerivdb/{repo}",
-    ], dry_run=dry_run)
+    rc = _api_merge_pr(repo, pr_number, method, dry_run=dry_run)
     if rc != 0:
         click.echo(click.style(
             f"  [HALT] gh pr merge failed (rc={rc}) -- HITL required",
