@@ -53,6 +53,7 @@ from kiva_cli.commands.context_commands import context_cli
 from kiva_cli.commands.explorer_commands import explorer_cli
 from kiva_cli.commands.entity_commands import entity_cli
 from kiva_cli.commands.repo_commands import repo_cli
+from kiva_cli.commands.sync_commands import sync_cli
 from kiva_cli.commands.skill_discovery_commands import skill_discovery_cli
 from kiva_cli.commands.skill_marketplace_commands import skill_market_cli
 from kiva_cli.commands.phi_cps_commands import phi_cps_cli
@@ -135,6 +136,7 @@ cli.add_command(context_cli, name="context")
 cli.add_command(explorer_cli, name="explorer")
 cli.add_command(entity_cli, name="entity")
 cli.add_command(repo_cli, name="repo")
+cli.add_command(sync_cli, name="sync")
 cli.add_command(skill_discovery_cli, name="skill-discovery")
 cli.add_command(skill_market_cli, name="skill-market")
 cli.add_command(phi_cps_cli, name="phi-cps")
